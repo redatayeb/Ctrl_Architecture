@@ -1,0 +1,16 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: voter
+          uri: lb://voter-service
+          predicates:
+            - Path=/voters/**
+        - id: vote
+          uri: lb://vote-service
+          predicates:
+            - Path=/votes/**
+        - id: result
+          uri: lb://result-service
+          predicates:
+            - Path=/results/**
